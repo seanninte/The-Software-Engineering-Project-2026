@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline';">
+    <link rel="stylesheet" href="css/style.css" />
+    <title> St Mary's Menu </title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/x-icon" href="images/favicon.png">
+  </head>
+  <body>
+    <nav>
+        <img src="images/logo.png"/>
+        <h1> Canteen Menu </h1>
+        <ul class="topnav">
+          
+          <li><a href="home.html"> HOME </a></li>
+          <li><a href="receipt.html"> RECEIPT </a></li>
+          <li><a href="login.html"> LOGIN </a></li>
+        </ul>
+      </nav>
+    <main>
+      
+
+      <div class="container">
+        <div class="box">
+          <h2> Welcome To St Marys Menu </h2>  
+          <p> Order Your Food Online, Pickup Anytime!</p> 
+          <h2> Your Cart </h2>
+        <div id="cart-container" class="container">
+          
+          
+        </div>
+        <div class="box"> 
+          <div id="pickup-container" class="container">
+            <h2> Choose order pickup time: </h2>
+              
+              <label for="pickup-time"> Choose order pickup time: </label>
+              <select name="pickup" id="pickup">
+                <option value="Period 1"> Period 1 </option>
+                <option value="Period 2"> Period 2 </option>
+                <option value="Recess"> Recess </option>
+                <option value="Period 3"> Period 3 </option>
+                <option value="Period 4"> Period 4 </option>
+                <option value="Lunch"> Lunch </option>
+                <option value="Period 5"> Period 5 </option>
+              </select>
+
+           
+          </div>
+        </div>
+        <div class="box">
+           <button onclick="CreateOrder()"> Finalise Order </button>
+        </div>
+      </div>
+     
+    
+    </main>
+    <div class="container">
+        <div id="search-box" class="search-box">
+          <h2> Search Menu </h2> 
+          <input type="text" id="search" placeholder="Search by title">
+          <button onclick="searchTitle()"> Search </button>
+          <button onclick ="clearSearch()"> Clear </button>
+        </div>
+
+
+        
+        <div id="filter-box" class="filter-box"> 
+          <h2> Filter Menu </h2> 
+          
+          <label for="food-filter"> Choose food filter: </label>
+              <select name="food-filter" id="food-filter">
+                <option value=" None "> Select Filter </option>
+                <option value="Sandwich"> Sandwiches </option>
+                <option value="Wrap"> Wraps </option>
+                <option value="Drinks"> Drinks </option>
+                <option value="Salad"> Salads </option>
+                <option value="Turkish Roll"> Turkish Rolls </option>
+                <option value="Rice & Pasta"> Rice & Pasta </option>
+                <option value="Sushi Roll"> Sushi Roll </option>
+                <option value="Breakfast"> Breakfast </option>
+                <option value="Pastry"> Pastries </option>
+                <option value="Snacks"> Snacks </option>
+                <option value="Loaded Sub"> Loaded Subs </option>
+                <option value="Hot Bites"> Hot Bites </option>
+                <option value="Burger"> Burgers </option>
+                <option value="Nachos"> Nachos </option>
+                <option value="Doner Kebab"> Doner Kebabs </option>
+              </select>
+          
+          <button onclick="applyFilter()"> Apply Filter </button> 
+          <button onclick ="clearSearch()"> Clear Filters </button>
+          
+        </div> 
+      </div>
+      
+      
+      <div id="menu-container" class="container"></div>
+            <script src="app.js"></script>
+      
+        </body>
+        </div>
+      </section>
+    </main>
+
+  </body>
+</html>
