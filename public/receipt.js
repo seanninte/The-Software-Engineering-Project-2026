@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 function DisplayReceipt(order) {
-  const receiptContainer = document.getElementById('receipt-container'); // Performs function in receipt container in index.html
+  const receiptContainer = document.getElementById('receipt-container'); // Performs function in receipt-container in index.html
   receiptContainer.innerHTML = createReceipt(order);
 }
   
@@ -26,5 +26,5 @@ function createReceipt(orders) {
 function CancelOrder() {
   localStorage.removeItem('cartItems');// Removes items in locally stored cart list
   const receiptContainer = document.getElementById('receipt-container');
-  receiptContainer.innerHTML = ''; // Removes receipt from the screen by resets receiptContainer value to ' '
+  receiptContainer.innerHTML = ''; // Removes receipt from the screen by resets receiptContainer value to ' '.
 }

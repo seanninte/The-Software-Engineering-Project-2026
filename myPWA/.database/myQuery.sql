@@ -1,6 +1,6 @@
 --CREATE TABLE menu(productID INTEGER PRIMARY KEY, name TEXT, price INTEGER, category TEXT, image TEXT);
---CREATE TABLE orders(productID INTEGER PRIMARY KEY, name TEXT, price INTEGER, category TEXT, image TEXT);
---CREATE TABLE accounts(productID INTEGER PRIMARY KEY, name TEXT, price INTEGER, category TEXT, image TEXT);
+--CREATE TABLE orders(orderID INTEGER PRIMARY KEY, cart_items TEXT, total_price INTEGER, pickup_time TEXT, order_status TEXT);
+--CREATE TABLE accounts(accountID INTEGER PRIMARY KEY, username TEXT, password TEXT, accountRole TEXT);
 
 
 

@@ -15,7 +15,6 @@
         <img src="images/logo.png"/>
         <h1> Canteen Menu </h1>
         <ul class="topnav">
-          
           <li><a href="home.html"> HOME </a></li>
           <li><a href="receipt.html"> RECEIPT </a></li>
           <li><a href="login.html"> LOGIN </a></li>
@@ -36,8 +35,8 @@
         <div class="box"> 
           <div id="pickup-container" class="container">
             <h2> Choose order pickup time: </h2>
-              
-              <label for="pickup-time"> Choose order pickup time: </label>
+              <!-- Dropdown menu for order pickup time -->
+              <label for="pickup-time"> </label>
               <select name="pickup" id="pickup">
                 <option value="Period 1"> Period 1 </option>
                 <option value="Period 2"> Period 2 </option>
@@ -51,7 +50,7 @@
            
           </div>
         </div>
-        <div class="box">
+        <div class="box"> <!-- Submits order to orders database -->
            <button onclick="CreateOrder()"> Finalise Order </button>
         </div>
       </div>
@@ -60,17 +59,16 @@
     </main>
     <div class="container">
         <div id="search-box" class="search-box">
-          <h2> Search Menu </h2> 
+          <h2> Search Menu </h2>  <!-- Search box and buttons for custom user searches -->
           <input type="text" id="search" placeholder="Search by title">
           <button onclick="searchTitle()"> Search </button>
           <button onclick ="clearSearch()"> Clear </button>
         </div>
 
 
-        
         <div id="filter-box" class="filter-box"> 
           <h2> Filter Menu </h2> 
-          
+          <!-- Dropdown menu for food category filters -->
           <label for="food-filter"> Choose food filter: </label>
               <select name="food-filter" id="food-filter">
                 <option value=" None "> Select Filter </option>
@@ -90,17 +88,16 @@
                 <option value="Nachos"> Nachos </option>
                 <option value="Doner Kebab"> Doner Kebabs </option>
               </select>
-          
+          <!-- Buttons perform filters and resets menu -->
           <button onclick="applyFilter()"> Apply Filter </button> 
           <button onclick ="clearSearch()"> Clear Filters </button>
           
         </div> 
       </div>
       
-      
       <div id="menu-container" class="container"></div>
-            <script src="app.js"></script>
-      
+            <script src="app.js"></script> <!-- Performs ordering system and menu rendering functions -->
+
         </body>
         </div>
       </section>

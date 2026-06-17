@@ -2,20 +2,20 @@ let allFood = []; // Sets list variables for every food item and user cart
 let cart = [];
 
 document.addEventListener('DOMContentLoaded', () => {
-  fetch("/api/menu") // collects all entries from menu database table
+  fetch("/api/menu") // Collects all entries from menu database table
     .then(res => res.json()) 
     .then(data => {
-        allFood = data.menu; // variable contains all foods in menu database table
-        displayMenu(allFood); // renders all foods
+        allFood = data.menu; // Variable contains all foods in menu database table
+        displayMenu(allFood); // Renders all foods on page
     })
 });
 
 
 function displayMenu(menu){
-  const menuContainer = document.getElementById('menu-container'); // performs function in menu-container in index.html
+  const menuContainer = document.getElementById('menu-container'); // Performs function in menu-container in index.html
   menuContainer.innerHTML = '';
    menu.forEach(menu => { 
-    menuContainer.innerHTML += displayCard(menu); // uses forEach() to create a card for every item
+    menuContainer.innerHTML += displayCard(menu); // Uses forEach() to create a card for every item
   });
 }
 
@@ -55,7 +55,7 @@ function createCart(menu) { // Card format for each item in cart list
       </div>
     `;
 }
-
+// button onclick performs RemoveFromCart() function
 
 function AddToCart(productID) { 
   const selectedFood = allFood.find(menu => menu.productID === productID); // Searches menu database for entries with the same productID to collect name, price and category
@@ -83,7 +83,7 @@ function CreateOrder() {
   const pickup_time = document.getElementById('pickup').value; // Collects the user input from dropdown of pickup time
 
 
-  const newOrder = { // creates user order object storing all order field details and variables
+  const newOrder = { // Creates user order object storing all order field details and variables
     orderID: orderID,
     cartItems: cart,
     totalPrice: totalPrice,
@@ -93,19 +93,19 @@ function CreateOrder() {
 
 
   fetch("/api/orders", { // Uses fetch to connect to orders database table
-    method: "POST", // Performs POST to submit newOrder to orders table
+    method: "POST", // Performs POST to submit newOrder to orders table-
     headers: {
         "Content-Type": "application/json" // Formats order data, same format as newOrder variable
       },
     body: JSON.stringify(newOrder) //
   });
 
-  localStorage.setItem('cartItems', JSON.stringify(newOrder)); // saves new order object with ID, price and cart into user local storage
+  localStorage.setItem('cartItems', JSON.stringify(newOrder)); // Saves new order object with ID, price and cart into user local storage
 
   cart = []; // Resets cart to no items after order is sent to database
   displayCart(cart);// Renders empty cart
 
-  window.location.href = "receipt.html"; // redirects user to receipt page
+  window.location.href = "receipt.html"; // Redirects user to receipt page
 }
 
 
@@ -130,7 +130,7 @@ function clearSearch() { // Clears user input in search box and resets the filte
 function applyFilter() {
   const userFilter = document.getElementById('food-filter').value; // Gets filter dropdown value from index.html
   const filterFoods = allFood.filter(menu => menu.category === userFilter); // Uses filter() to search for foods with selected filter value
-  displayMenu(filterFoods);
+  displayMenu(filterFoods); // Renders only foods with the userFilter as its category
 }
 
 
